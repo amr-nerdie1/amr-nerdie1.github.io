@@ -249,6 +249,26 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 /* metric {v,l,todo:true} shows as an amber "to add" chip. Remove todo once filled. */
 const CASES = [
 /* ---------- Cymax ---------- */
+{ id:"postorder", co:"Independent", title:"Defect prevention platform for large-item eCommerce", tags:["AI","PM","Technical"],
+  one:"An agentic AI platform that prevents post-order defects (late deliveries, damage, billing errors and returns) by predicting which orders will go wrong, chasing carriers and vendors before the customer notices, and drafting every next action for a person to approve.",
+  metrics:[{v:"15",l:"Declarative workflow trees chasing carriers and vendors"},{v:"22",l:"Return reason categories with fault attribution"},{v:"8",l:"Eval suites gating every release"}],
+  problem:"For sellers of big, freight-shipped items, most of the cost lands after the click: missed pickups, stalled tracking, unconfirmed delivery appointments, damaged units, wrong carrier bills and returns. Ops teams run it from spreadsheets, Slack and carrier portals, so problems surface only when the customer complains or files a claim.",
+  approach:[
+    "Scored every in-flight order for defect risk with an XGBoost model on 29 features (scan gaps, appointment status, vendor and carrier lane history), refreshed daily on a schedule.",
+    "Built one workflow engine that runs declarative trees (system, LLM, human, wait and branch steps), so each chase, such as a missed pickup, an invalid tracking number or a carton recount, is configuration rather than custom code.",
+    "Added cross-workflow suppression and a triage ladder, so the same order never gets two competing chases and the team sees the most urgent work first.",
+    "Used an LLM to draft customer, carrier and vendor messages and to classify returns into 22 reason categories with fault attribution. Every outbound message waits for human approval.",
+    "Wrote the resolution policy in plain language, then compiled it into rules the decision engine executes, so decisions never depend on an LLM interpreting prose at runtime.",
+    "Made evals the release gate: SQL-dialect and schema guards, classification accuracy of at least 95%, 20 golden resolution cases, 35 drafting cases and 28 workflow scenarios."
+  ],
+  results:[
+    "Working end-to-end product on fully synthetic data: risk scoring, workflow chases, invoice audit, return classification and an approval console.",
+    "Caught label leakage in the first model (a field filled in only after a return), retrained, and reported the honest lower AUC instead of a flattering one.",
+    "Found and fixed production-only bugs where SQLite tolerance hid Postgres type errors, then added dialect guards so they can't recur."
+  ],
+  role:"Founder and builder end to end: problem framing, product design, data model, ML, agent workflows, evals and deployment.",
+  tools:"Python, FastAPI, PostgreSQL (Supabase), React/Vite, XGBoost, scikit-learn, Anthropic Claude API, Railway, Vercel"
+},
 { id:"ads", co:"Cymax", title:"Ad spend priced to SKU economics", tags:["Analytics","PM"], code:"https://github.com/amr-nerdie1/bayesian-bid-pricing",
   one:"Showed that ad bids were flat while SKU value varied 16x. Built a Bayesian bid-pricing model for 32K SKUs, then used it to pick Prime Day hero products on Amazon and Walmart.",
   metrics:[{v:"~$456K",l:"Contribution per quarter, modelled, same budget"},{v:"16x vs <3x",l:"Value spread vs bid spread"},{v:"5–14x",l:"Early Prime Day ROAS"}],
@@ -482,6 +502,7 @@ const CASES = [
 /* ===== Rendering ===== */
 const groupsEl = document.getElementById('groups');
 const GROUPS = [
+  {co:"Independent", label:"Independent build", note:"Founder · designed and built end to end"},
   {co:"Cymax", label:"Cymax Group Technologies", note:"Analytics & AI lead · hands-on builder"},
   {co:"BuildDirect", label:"BuildDirect Technologies", note:"Senior Product Manager · team lead"}
 ];
