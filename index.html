@@ -338,7 +338,7 @@ const CASES = [
   metrics:[{v:"1,000+",l:"Flagged overbilled orders per year in scope"},{v:"Hours → seconds",l:"Per-order reconciliation"},{v:"10 × 3",l:"Fault reasons × fault parties"}],
   problem:"Carriers bill differently than they quote: reweighs, beyond-area fees, surcharges, unquoted accessorials. Each carrier sends a different format, and charges hide in multi-invoice EDI. Auditing by hand across thousands of LTL orders didn't scale, so recoverable money was missed.",
   approach:[
-    "Built a reconciliation tool comparing API-quoted rates with EDI-billed charges line by line. It flags any order overbilled by more than $15 in a rolling 1-year window and gives a root cause per charge and a plain-English AI explanation.",
+    "Built a reconciliation tool, delivered to the freight and recoveries team as a Retool app, comparing API-quoted rates with EDI-billed charges line by line. It flags any order overbilled by more than $15 in a rolling 1-year window and gives a root cause per charge and a plain-English AI explanation.",
     "Wrote carrier-specific parsers (key-value, multi-quote JSON, simple JSON). Isolated returns from delivery variance and fixed wrong-quote matching with a 3-pass rule. Started with 3 carriers and expanded to 12.",
     "Automated the weekly data pull with a scheduled Cowork task, so the freight team just uploads and reviews.",
     "Built an agentic fault-party workflow on the Claude Agent SDK, self-hosted inside the company network. It reuses the reconciliation code (one source of truth), searches two shared ops mailboxes for evidence, applies written fault rules and packages the case. Credit memos stay a human approval step.",
@@ -350,7 +350,7 @@ const CASES = [
     "One shared tool always on the latest logic, used by the freight and recoveries team."
   ],
   role:"Product owner and builder; defined fault rules with the recoveries manager.",
-  tools:"React, Node.js, Claude Agent SDK, Microsoft 365 / Graph, SQL Server, EDI",
+  tools:"Retool (user-facing app), React, Node.js, Claude Agent SDK, Microsoft 365 / Graph, SQL Server, EDI",
   note:"Recovered dollars weren't yet totalled when this was written; the tool was moving from pilot to weekly production."
 },
 { id:"niche", co:"Cymax", title:"Category growth agent: where to grow next", tags:["AI","Analytics"], code:"https://github.com/amr-nerdie1/category-growth-agent",
